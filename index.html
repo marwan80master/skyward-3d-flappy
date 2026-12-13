@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyward</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23cff95d%22/><circle cx=%2216%22 cy=%2216%22 r=%228%22 fill=%22none%22 stroke=%22%23091414%22 stroke-width=%222%22/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="3D Flappy Bird game"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><span></span></div>
+        <span>SKYWARD</span>
+      </div>
+      <button id="soundButton" class="icon-button" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6.8 8.5H3v7h3.8L11 19V5Zm4.1 3.1a5.5 5.5 0 0 1 0 7.8M17.8 5.4a9 9 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <section id="hud" class="hud">
+      <div class="score-block">
+        <span class="score-label">SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="score-block best-block">
+        <span class="score-label">BEST</span>
+        <strong id="best">0</strong>
+      </div>
+    </section>
+
+    <section id="startScreen" class="overlay start-screen">
+      <div class="start-card">
+        <p class="eyebrow">ALTITUDE RUN</p>
+        <h1><span>FLY</span> INTO<br/>THE <em>VOID</em></h1>
+        <p class="subtitle">Thread the gates. Own the sky.</p>
+        <button id="startButton" class="primary-button">
+          <span>START FLIGHT</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="controls-hint"><kbd>SPACE</kbd><span>or</span><kbd>CLICK</kbd><span>to flap</span></div>
+      </div>
+    </section>
+
+    <section id="gameOver" class="overlay game-over hidden">
+      <div class="result-card">
+        <p class="eyebrow">FLIGHT ENDED</p>
+        <h2 id="resultTitle">CRASHED</h2>
+        <div class="result-stats">
+          <div><span>SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span>BEST</span><strong id="finalBest">0</strong></div>
+        </div>
+        <button id="restartButton" class="primary-button">
+          <span>FLY AGAIN</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
